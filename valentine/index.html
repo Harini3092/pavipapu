@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💖 Are you connecting ur papu ? 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* PAGE 1 - ENTRY */
+        #page1 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 1s ease;
+        }
+        
+        .entry-container {
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .entry-container h1 {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493;
+            margin-bottom: 30px;
+            font-family: 'Dancing Script', cursive;
+            line-height: 1.4;
+        }
+        
+        .giant-heart {
+            font-size: 18rem;
+            color: #ff69b4;
+            text-shadow: 0 0 50px white, 0 0 100px #ffb6c1;
+            animation: heartbeat 1.8s infinite;
+            margin: 20px 0;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            35% { transform: scale(1); }
+            45% { transform: scale(1.08); }
+            55% { transform: scale(1); }
+        }
+        
+        .click-text {
+            font-size: 2.2rem;
+            color: white;
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            background: rgba(255,255,255,0.3);
+            padding: 15px 30px;
+            border-radius: 60px;
+            backdrop-filter: blur(10px);
+            border: 2px solid white;
+        }
+        
+        /* PAGE 2 - MAIN WEBSITE */
+        #page2 {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff5fa, #ffe4f0, #ffd9ec);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        #page2.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        /* FLOATING HEARTS */
+        .floating-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .float-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: rise 8s linear forwards;
+        }
+        
+        @keyframes rise {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) scale(2); opacity: 0; }
+        }
+        
+        /* MAIN CONTENT */
+        .content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* HEADER - WITH 🫂PAPU💋✨ */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            border: 3px solid #ffb6c1;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 4rem;
+            font-family: 'Dancing Script', cursive;
+            color: #d45d79;
+            text-shadow: 0 0 20px #ffb6c1;
+            margin-bottom: 20px;
+        }
+        
+        .papu-with-symbols {
+            font-size: 4rem;
+            color: #c06a85;
+            text-shadow: 0 0 15px #ffb6c1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .papu-with-symbols span {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        .papu-with-symbols span:nth-child(1) { animation-delay: 0s; }
+        .papu-with-symbols span:nth-child(2) { animation-delay: 0.2s; }
+        .papu-with-symbols span:nth-child(3) { animation-delay: 0.4s; }
+        .papu-with-symbols span:nth-child(4) { animation-delay: 0.6s; }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* PHOTO */
+        .photo {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ffb6c1, #ffc0cb);
+            padding: 8px;
+            box-shadow: 0 0 50px #ffb6c1;
+        }
+        
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #ffe4ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            color: #d45d79;
+        }
+        
+        /* MESSAGE BOX */
+        .message-box {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 70px 20px 70px 20px;
+            padding: 50px 30px;
+            margin: 40px 0;
+            border: 3px solid #ffb6c1;
+            transform: translateY(40px);
+            opacity: 0;
+            transition: all 1s;
+        }
+        
+        .message-box.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .tamil-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #b24a6a;
+            text-align: center;
+            line-height: 2;
+        }
+        
+        .tamil-text p {
+            margin: 25px 0;
+            font-weight: bold;
+        }
+        
+        .divider {
+            font-size: 2.5rem;
+            color: #ff8da1;
+            display: block;
+            margin: 20px 0;
+        }
+        
+        .english {
+            font-size: 2rem;
+            font-family: 'Dancing Script', cursive;
+            color: #b24a6a;
+            text-align: center;
+            border-top: 2px dashed #ffb6c1;
+            border-bottom: 2px dashed #ffb6c1;
+            padding: 25px 0;
+            margin: 25px 0;
+            font-weight: bold;
+        }
+        
+        /* LYRICS 1 */
+        .lyrics1 {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            padding: 40px 30px;
+            margin: 40px 0;
+            border: 3px solid #ffb6c1;
+        }
+        
+        .lyrics1 p {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #b24a6a;
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+        
+        /* BROKEN HEART - CLICKABLE */
+        .broken-heart-container {
+            text-align: center;
+            margin: 30px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .broken-heart {
+            font-size: 5rem;
+            display: inline-block;
+            animation: heartbeat 2s infinite;
+            filter: drop-shadow(0 0 20px #ff69b4);
+        }
+        
+        .broken-heart:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 30px #ff1493);
+        }
+        
+        .click-hint-small {
+            font-size: 1.2rem;
+            color: #b24a6a;
+            margin-top: 10px;
+            font-style: italic;
+            font-weight: bold;
+        }
+        
+        /* HIDDEN MESSAGE - WITH CLOSE BUTTON */
+        .hidden-message {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 70px 20px 70px 20px;
+            padding: 40px 30px;
+            margin: 30px 0;
+            border: 3px solid #ffb6c1;
+            display: none;
+            animation: slideIn 1s ease;
+            position: relative;
+        }
+        
+        .hidden-message.show {
+            display: block;
+        }
+        
+        .hidden-message p {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #b24a6a;
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+        
+        /* CLOSE BUTTON - 💖 */
+        .close-btn {
+            text-align: center;
+            margin-top: 30px;
+            cursor: pointer;
+            font-size: 2.5rem;
+            animation: pulse 2s infinite;
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 20px #ff69b4);
+        }
+        
+        .close-text {
+            font-size: 1.2rem;
+            color: #b24a6a;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* LYRICS 2 */
+        .lyrics2 {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            padding: 40px 30px;
+            margin: 40px 0;
+            border: 3px solid #ffb6c1;
+        }
+        
+        .lyrics2 p {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #b24a6a;
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+        
+        /* LOVE BUTTON */
+        .love-btn {
+            background: #ffb6c1;
+            border: none;
+            color: #b24a6a;
+            font-size: 2.2rem;
+            font-family: 'Dancing Script', cursive;
+            padding: 18px 50px;
+            border-radius: 60px;
+            border: 3px solid white;
+            box-shadow: 0 0 30px #ffb6c1;
+            cursor: pointer;
+            margin: 40px auto;
+            display: block;
+            font-weight: bold;
+        }
+        
+        .love-btn:hover {
+            transform: scale(1.1);
+            background: #ffc0cb;
+        }
+        
+        /* CUSTOM ALERT */
+        .custom-alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 70px 20px 70px 20px;
+            border: 4px solid #ffb6c1;
+            box-shadow: 0 0 100px #ff69b4;
+            z-index: 10000;
+            text-align: center;
+            max-width: 90%;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        .custom-alert.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .alert-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .alert-message1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #d45d79;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .alert-message2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #b24a6a;
+            line-height: 1.6;
+        }
+        
+        .alert-hearts {
+            font-size: 3rem;
+            animation: sparkle 2s infinite;
+        }
+        
+        .alert-close {
+            background: #ffb6c1;
+            border: none;
+            color: #b24a6a;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            padding: 12px 40px;
+            border-radius: 60px;
+            border: 2px solid white;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .alert-close:hover {
+            transform: scale(1.1);
+            background: #ffc0cb;
+        }
+        
+        /* FOOTER SECTION */
+        .footer-section {
+            margin-top: 50px;
+        }
+        
+        .footer-message {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            border: 3px solid #ffb6c1;
+            text-align: center;
+        }
+        
+        .footer-message p {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #b24a6a;
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+        
+        .footer-message .highlight {
+            font-size: 2.2rem;
+            color: #d45d79;
+            text-shadow: 0 0 10px #ffb6c1;
+        }
+        
+        .footer-credit {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 60px 30px 30px;
+            padding: 30px;
+            border: 2px solid #ffb6c1;
+            text-align: center;
+        }
+        
+        .footer-credit p {
+            font-size: 2rem;
+            font-family: 'Dancing Script', cursive;
+            color: #b24a6a;
+            font-weight: bold;
+        }
+        
+        @keyframes sparkle {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); filter: drop-shadow(0 0 20px #ff69b4); }
+        }
+        
+        @media (max-width: 600px) {
+            .entry-container h1 { font-size: 2.5rem; }
+            .giant-heart { font-size: 12rem; }
+            .click-text { font-size: 1.8rem; }
+            .header h1 { font-size: 3rem; }
+            .papu-with-symbols { font-size: 3rem; }
+            .tamil-text { font-size: 1.6rem; }
+            .lyrics1 p { font-size: 1.6rem; }
+            .hidden-message p { font-size: 1.6rem; }
+            .lyrics2 p { font-size: 1.6rem; }
+            .footer-message p { font-size: 1.6rem; }
+            .broken-heart { font-size: 4rem; }
+            .close-btn { font-size: 2rem; }
+            .alert-message1 { font-size: 2rem; }
+            .alert-message2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: ENTRY -->
+    <div id="page1">
+        <div class="entry-container" onclick="openValentine()">
+            <h1>Are you connecting<br>ur papu ?</h1>
+            <div class="giant-heart">❤️</div>
+            <div class="click-text">👆🏻Click the heart to open 👆🏻</div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: MAIN WEBSITE -->
+    <div id="page2">
+        <div class="floating-container" id="floatingHearts"></div>
+        
+        <div class="content">
+            <!-- HEADER WITH 🫂PAPU💋✨ -->
+            <div class="header">
+                <h1>❤️ Happy Valentine's Day ❤️</h1>
+                <div class="papu-with-symbols">
+                    <span>🫂</span>
+                    <span>PAPU</span>
+                    <span>💋</span>
+                    <span>✨</span>
+                </div>
+            </div>
+            
+            <!-- PHOTO -->
+            <div class="photo">
+                <div class="photo-inner">💝</div>
+            </div>
+            
+            <!-- MAIN MESSAGE -->
+            <div class="message-box" id="mainMessage">
+                <div class="tamil-text">
+                    <p>Happy Valentine's Day…</p>
+                    
+                    <span class="divider">❤️</span>
+                    
+                    <p>"உன் கதகதப்பான அரவணைப்பில்</p>
+                    <p>உறங்கிட ஆசை ❤️"</p>
+                    
+                    <span class="divider">💕</span>
+                    
+                    <p>"வேறொரு பிரபஞ்சத்தில் உன்னை</p>
+                    <p>நான் முதலில் சந்தித்து,</p>
+                    <p>உன்னை என்னுடையவனாக மாற்றுவேன்...</p>
+                    <p>நீதான் எனக்கு எல்லாமே மாமா."</p>
+                    
+                    <span class="divider">✨</span>
+                    
+                    <div class="english">
+                        You are my world, Mama<br>
+                        Without you, I am nothing<br>
+                        ✨ You are the most beautiful<br>
+                        thing that happened in my life. ✨
+                    </div>
+                    
+                    <span class="divider">💖</span>
+                </div>
+            </div>
+            
+            <!-- LYRICS 1 -->
+            <div class="lyrics1">
+                <p>🫂💋கண்ணனாக நீயே வந்து</p>
+                <p>காதலும் தந்தாய்❣️</p>
+                <p>இங்கு உன் அவதாரம்💖</p>
+                <p>ஒவ்வொன்றிலும்தான் உன் தாரம் நானே💞💯</p>
+                <p>உன் திருவடி பட்டால் திருமணமாகும்🫂</p>
+                <p>என்றிலே ஏங்குகிறேனே💖💋</p>
+            </div>
+            
+            <!-- BROKEN HEART - CLICKABLE -->
+            <div class="broken-heart-container" onclick="showHiddenMessage()">
+                <div class="broken-heart">❤️‍🩹</div>
+                <div class="click-hint-small">(Click this heart)</div>
+            </div>
+            
+            <!-- HIDDEN MESSAGE - WITH CLOSE BUTTON -->
+            <div id="hiddenMessage" class="hidden-message">
+                <p>40 வருஷம் கடந்தாபோதும்</p>
+                <p>கைய பிடிப்பதில் காதல் இருக்கணும்🫂💖💋</p>
+                
+                <span class="divider">💖</span>
+                
+                <p>💖 வருஷ கணக்கா</p>
+                <p>அழகு சண்ட போட்டு</p>
+                <p>நெஞ்ச புரிஞ்சிக்க தொடங்கும்💞💯</p>
+                
+                <!-- CLOSE BUTTON - 💖 -->
+                <div class="close-btn" onclick="closeHiddenMessage()">
+                    <div>💖</div>
+                    <div class="close-text">close</div>
+                </div>
+            </div>
+            
+            <!-- LYRICS 2 -->
+            <div class="lyrics2">
+                <p>❤️‍🩹இரு விழியினிலே அவன் அழகுகளை</p>
+                <p>மிக அருகினிலே அவன் இனிமைகளை</p>
+                <p>தின்றேன் தின்றேன்🩷…</p>
+                <p>தெவிட்டாமல் நான் தின்றேன்🫂💋✨</p>
+                
+                <span class="divider">💕</span>
+                
+                <p>💕கண்டேன் கண்டேன்</p>
+                <p>எதிர்காலம் நான் கண்டேன்</p>
+                <p>கொண்டேன் கொண்டேன்</p>
+                <p>உயிர் காதல் நான் கொண்டேன்… கொண்டேன்💝🫂💋💫</p>
+            </div>
+            
+            <!-- LOVE BUTTON -->
+            <button class="love-btn" onclick="showLoveAlert()">
+                💌 Click for Love 💌
+            </button>
+            
+            <!-- FOOTER SECTION -->
+            <div class="footer-section">
+                <!-- FOOTER MESSAGE -->
+                <div class="footer-message">
+                    <p class="highlight">✨ Papu ❤️ En Uyir ✨</p>
+                    
+                    <span class="divider">💕</span>
+                    
+                    <p>❤️தொடக்கம் எது வேணா இருக்கலாம்✨</p>
+                    <p>ஆனா முடிவு நீயாக மட்டும்தான் இருக்காணும்🫂💯</p>
+                    
+                    <span class="divider">💖</span>
+                    
+                    <p>💖Love you lot mama 💯🫂💋✨</p>
+                </div>
+                
+                <!-- FOOTER CREDIT -->
+                <div class="footer-credit">
+                    <p>✨ Papu ❤️ En Uyir ✨</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM ALERT (Hidden by default) -->
+    <div id="loveAlert" class="custom-alert">
+        <div class="alert-content">
+            <div class="alert-message1">I LOVE YOU MY KUNJI MAILU ❤️‍🩹</div>
+            <div class="alert-hearts">💖</div>
+            <div class="alert-message2">You are not my valentine for a day,<br>you are my love for a lifetime</div>
+            <div class="alert-hearts">💯🫂💋✨</div>
+            <button class="alert-close" onclick="closeAlert()">Close 💕</button>
+        </div>
+    </div>
+
+    <script>
+        function openValentine() {
+            document.getElementById('page1').style.transform = 'scale(0)';
+            document.getElementById('page1').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('page1').style.display = 'none';
+                document.getElementById('page2').classList.add('show');
+                startFloatingHearts();
+                checkScroll();
+                document.body.style.overflow = 'auto';
+            }, 1000);
+        }
+        
+        function startFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['🩷', '❤️', '❣️', '❤️‍🩹', '❤️‍🔥', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '🫂', '💋', '✨', '💫'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'float-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 8000);
+            }, 200);
+        }
+        
+        function checkScroll() {
+            const messageBox = document.getElementById('mainMessage');
+            
+            window.addEventListener('scroll', () => {
+                if (messageBox.getBoundingClientRect().top < window.innerHeight - 100) {
+                    messageBox.classList.add('show');
+                }
+            });
+            
+            setTimeout(() => messageBox.classList.add('show'), 500);
+        }
+        
+        function showHiddenMessage() {
+            document.getElementById('hiddenMessage').classList.add('show');
+            
+            // Scroll to the message
+            document.getElementById('hiddenMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Heart burst effect
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const burst = document.createElement('div');
+                    burst.style.position = 'fixed';
+                    burst.style.left = Math.random() * 100 + '%';
+                    burst.style.top = Math.random() * 100 + '%';
+                    burst.style.fontSize = '3rem';
+                    burst.style.zIndex = '9999';
+                    burst.style.pointerEvents = 'none';
+                    burst.style.animation = 'rise 2s forwards';
+                    burst.innerHTML = ['❤️', '💖', '💗', '🫂', '💋', '💯', '💞'][Math.floor(Math.random() * 7)];
+                    document.body.appendChild(burst);
+                    setTimeout(() => burst.remove(), 1900);
+                }, i * 80);
+            }
+        }
+        
+        function closeHiddenMessage() {
+            document.getElementById('hiddenMessage').classList.remove('show');
+        }
+        
+        function showLoveAlert() {
+            document.getElementById('loveAlert').classList.add('show');
+            
+            // Heart burst effect
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const burst = document.createElement('div');
+                    burst.style.position = 'fixed';
+                    burst.style.left = Math.random() * 100 + '%';
+                    burst.style.top = Math.random() * 100 + '%';
+                    burst.style.fontSize = '3.5rem';
+                    burst.style.zIndex = '9999';
+                    burst.style.pointerEvents = 'none';
+                    burst.style.animation = 'rise 2s forwards';
+                    burst.innerHTML = ['❤️', '💖', '💗', '💕', '🫂', '💋', '💯', '✨'][Math.floor(Math.random() * 8)];
+                    document.body.appendChild(burst);
+                    setTimeout(() => burst.remove(), 1900);
+                }, i * 60);
+            }
+        }
+        
+        function closeAlert() {
+            document.getElementById('loveAlert').classList.remove('show');
+        }
+        
+        window.onload = () => document.body.style.overflow = 'hidden';
+    </script>
+</body>
+</html>
